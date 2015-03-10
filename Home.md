@@ -7,4 +7,8 @@ Model Brainstorming
  - Maximum entropy
  - Feature engineering with a decision tree
 * Basic regression models on numeric data
+* General classifiers
+ - Logistic regression
+ - Bayes
+ - Decision trees
 * Ensemble of several of these models
