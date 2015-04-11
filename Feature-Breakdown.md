@@ -1,0 +1,130 @@
+#Feature Breakdown
+The majority of the features in the *Random Acts of Pizza* dataset are a mix between continuous and textual data.  In addition, the test and train sets have different feature availability; the test set reflects what information is only available at post time.  
+
+- "giver_username_if_known": Reddit username of giver if known, i.e. the person satisfying the request ("N/A" otherwise).
+    - Type: Nominal, Textual
+    - Available at posting time: 
+
+- "number_of_downvotes_of_request_at_retrieval": Number of downvotes at the time the request was collected.
+    - Type: Continuous
+    - Available at posting time: 
+
+- "number_of_upvotes_of_request_at_retrieval": Number of upvotes at the time the request was collected.
+    - Type: Continuous
+    - Available at posting time: 
+
+- "post_was_edited": Boolean indicating whether this post was edited (from Reddit).
+    - Type: Boolean, Discrete
+    - Available at posting time: 
+
+- "request_id": Identifier of the post on Reddit, e.g. "t3_w5491".
+    - Type: Nominal, Textual
+    - Available at posting time: 
+
+- "request_number_of_comments_at_retrieval": Number of comments for the request at time of retrieval.
+    - Type: Continuous
+    - Available at posting time: 
+
+- "request_text": Full text of the request.
+    - Type: Nominal, Textual
+    - Available at posting time: 
+
+- "request_text_edit_aware": Edit aware version of "request_text". We use a set of rules to strip edited comments indicating the success of the request such as "EDIT: Thanks /u/foo, the pizza was delicous".
+    - Type: Nominal, Textual
+    - Available at posting time: 
+
+- "request_title": Title of the request.
+    - Type: Nominal, Textual
+    - Available at posting time: 
+
+- "requester_account_age_in_days_at_request": Account age of requester in days at time of request.
+    - Type: Continuous, Ratio
+    - Available at posting time: 
+
+- "requester_account_age_in_days_at_retrieval": Account age of requester in days at time of retrieval.
+    - Type: Continuous, Ratio
+    - Available at posting time: 
+
+- "requester_days_since_first_post_on_raop_at_request": Number of days between requesters first post on RAOP and this request (zero if requester has never posted before on RAOP).
+    - Type: 
+    - Available at posting time: 
+
+- "requester_days_since_first_post_on_raop_at_retrieval": Number of days between requesters first post on RAOP and - time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_comments_at_request": Total number of comments on Reddit by requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_comments_at_retrieval": Total number of comments on Reddit by requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_comments_in_raop_at_request": Total number of comments in RAOP by requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_comments_in_raop_at_retrieval": Total number of comments in RAOP by requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_posts_at_request": Total number of posts on Reddit by requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_posts_at_retrieval": Total number of posts on Reddit by requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_posts_on_raop_at_request": Total number of posts in RAOP by requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_posts_on_raop_at_retrieval": Total number of posts in RAOP by requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_number_of_subreddits_at_request": The number of subreddits in which the author had already posted in at the time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_received_pizza": Boolean indicating the success of the request, i.e., whether the requester received pizza.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_subreddits_at_request": The list of subreddits in which the author had already posted in at the time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_upvotes_minus_downvotes_at_request": Difference of total upvotes and total downvotes of requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_upvotes_minus_downvotes_at_retrieval": Difference of total upvotes and total downvotes of requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_upvotes_plus_downvotes_at_request": Sum of total upvotes and total downvotes of requester at time of request.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_upvotes_plus_downvotes_at_retrieval": Sum of total upvotes and total downvotes of requester at time of retrieval.
+    - Type: 
+    - Available at posting time: 
+
+- "requester_user_flair": Users on RAOP receive badges (Reddit calls them flairs) which is a small picture next to their username. In our data set the user flair is either None (neither given nor received pizza, N=4282), "shroom" (received pizza, but not given, N=1306), or "PIF" (pizza given after having received, N=83).
+    - Type: 
+    - Available at posting time: 
+
+- "requester_username": Reddit username of requester.
+    - Type: 
+    - Available at posting time: 
+
+- "unix_timestamp_of_request": Unix timestamp of request (supposedly in timezone of user, but in most cases it is equal to the UTC timestamp -- which is incorrect since most RAOP users are from the USA).
+    - Type: 
+    - Available at posting time: 
+
+- "unix_timestamp_of_request_utc": Unit timestamp of request in UTC.
+    - Type: 
+    - Available at posting time: 
