@@ -4,58 +4,100 @@ The majority of the features in the *Random Acts of Pizza* dataset are a mix bet
 - **giver_username_if_known**: _Reddit username of giver if known, i.e. the person satisfying the request ("N/A" otherwise)._
     - Type: Nominal, Textual
     - Available at posting time: Yes
+    - Data: Textual names, or "N/A" if not provided
+    - Transform: NLP into categories, or Discretization 
+    - Notes: 
 
 - **number_of_downvotes_of_request_at_retrieval**: _Number of downvotes at the time the request was collected._
     - Type: Continuous
     - Available at posting time: No
+    - Data: Numerical Integers
+    - Transform: Log or scale
+    - Notes: Data looks normal once shifted/transformed
 
 - **number_of_upvotes_of_request_at_retrieval**:_ Number of upvotes at the time the request was collected._
     - Type: Continuous
     - Available at posting time: No
+    - Data: Numerical Integers
+    - Transform: Log or scale
+    - Notes:
 
 - **post_was_edited**: _Boolean indicating whether this post was edited (from Reddit)._
-    - Type: Boolean, Discrete
+    - Type: Boolean, Nominal combo
     - Available at posting time: No
+    - Data: 0 or unix time stamp "1344732948"
+    - Transform: Binary transformation recommended
+    - Notes: Extremely space true values
 
 - **request_id**: _Identifier of the post on Reddit, e.g. "t3_w5491"._
     - Type: Nominal, Textual
     - Available at posting time: Yes
+    - Data: Textual usernames
+    - Transform: NLP or Regex to discrete categories
+    - Notes: 
 
 - **request_number_of_comments_at_retrieval**: _Number of comments for the request at time of retrieval._
     - Type: Continuous
     - Available at posting time: No
+    - Data: Numerical Integers
+    - Transform: Log or scale
+    - Notes: Decay-looking graph
 
 - **request_text**: _Full text of the request._
     - Type: Nominal, Textual
     - Available at posting time: No
+    - Data: Textual requests in sentences or paragraphs
+    - Transform: NLP or Regex to discrete categories
+    - Notes: 
 
 - **request_text_edit_aware**: _Edit aware version of "request_text". We use a set of rules to strip edited comments indicating the success of the request such as "EDIT: Thanks /u/foo, the pizza was delicous"._
     - Type: Nominal, Textual
     - Available at posting time: Yes
+    - Data: Textual requests in sentences or paragraphs
+    - Transform: NLP or Regex to discrete categories
+    - Notes: 
 
 - **request_title**: _Title of the request._
     - Type: Nominal, Textual
     - Available at posting time: Yes
+    - Data: Textual title
+    - Transform: NLP or Regex to discrete categories
+    - Notes: 
 
 - **requester_account_age_in_days_at_request**:_ Account age of requester in days at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Float numerical
+    - Transform: Scale, Log transforms
+    - Notes: Negative exp. decay shape
 
 - **requester_days_since_first_post_on_raop_at_request**: _Number of days between requesters first post on RAOP and this request (zero if requester has never posted before on RAOP)._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Float numerical
+    - Transform: Categorical discretization or binary transform
+    - Notes: 
 
 - **requester_days_since_first_post_on_raop_at_retrieval**: _Number of days between requesters first post on RAOP and - time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Float numerical
+    - Transform: Categorical discretization or binary transform
+    - Notes: Data looks evenly distributed (nearly flat)
 
 - **requester_number_of_comments_at_request**: _Total number of comments on Reddit by requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Float numerical
+    - Transform: Categorical discretization, log or scale
+    - Notes: Roughly normal distribution once transformed
 
 - **requester_number_of_comments_at_retrieval**: _Total number of comments on Reddit by requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Float numerical
+    - Transform: Categorical discretization, log or scale
+    - Notes: semi-normal distribution once transformed
 
 - **requester_number_of_comments_in_raop_at_request**: _Total number of comments in RAOP by requester at time of request._
     - Type: Continuous, Ratio
