@@ -27,7 +27,7 @@ The majority of the features in the *Random Acts of Pizza* dataset are a mix bet
     - Available at posting time: No
     - Data: 0 or unix time stamp "1344732948"
     - Transform: Binary transformation recommended
-    - Notes: Extremely space true values
+    - Notes: Extremely sparse true values
 
 - **request_id**: _Identifier of the post on Reddit, e.g. "t3_w5491"._
     - Type: Nominal, Textual
@@ -88,76 +88,121 @@ The majority of the features in the *Random Acts of Pizza* dataset are a mix bet
 - **requester_number_of_comments_at_request**: _Total number of comments on Reddit by requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
-    - Data: Float numerical
+    - Data: Integer numerical
     - Transform: Categorical discretization, log or scale
     - Notes: Roughly normal distribution once transformed
 
 - **requester_number_of_comments_at_retrieval**: _Total number of comments on Reddit by requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
-    - Data: Float numerical
+    - Data: Integer numerical
     - Transform: Categorical discretization, log or scale
     - Notes: semi-normal distribution once transformed
 
 - **requester_number_of_comments_in_raop_at_request**: _Total number of comments in RAOP by requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary transform
+    - Notes: Very skewed data
 
 - **requester_number_of_comments_in_raop_at_retrieval**: _Total number of comments in RAOP by requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Integer numerical
+    - Transform: Categorical discretization, log or scale
+    - Notes: semi-normal distribution once transformed
 
 - **requester_number_of_posts_at_request**: _Total number of posts on Reddit by requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary transform
+    - Notes: Very skewed data
 
 - **requester_number_of_posts_at_retrieval**: _Total number of posts on Reddit by requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Integer numerical
+    - Transform: Binary transform
+    - Notes: Very skewed data
 
 - **requester_number_of_posts_on_raop_at_request**: _Total number of posts in RAOP by requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_number_of_posts_on_raop_at_retrieval**: _Total number of posts in RAOP by requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_number_of_subreddits_at_request**: _The number of subreddits in which the author had already posted in at the time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical, MLE
+    - Notes: Exponential decay
 
 - **requester_received_pizza**:_ Boolean indicating the success of the request, i.e., whether the requester received pizza._
     - Type: Boolean, Discrete
     - Available at posting time: No
+    - Data: Boolean
+    - Transform: N/A
+    - Notes: TARGET data
 
 - **requester_subreddits_at_request**: _The list of subreddits in which the author had already posted in at the time of request._
-    - Type: Continuous, Ratio
+    - Type: List
     - Available at posting time: Yes
+    - Data: List of Text (Nominal data)
+    - Transform: Binarization, discretization of values
+    - Notes: List of other reddits posted in.  May need additional search capabilities to generate rule set.
 
 - **requester_upvotes_minus_downvotes_at_request**: _Difference of total upvotes and total downvotes of requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_upvotes_minus_downvotes_at_retrieval**: _Difference of total upvotes and total downvotes of requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_upvotes_plus_downvotes_at_request**: _Sum of total upvotes and total downvotes of requester at time of request._
     - Type: Continuous, Ratio
     - Available at posting time: Yes
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_upvotes_plus_downvotes_at_retrieval**: _Sum of total upvotes and total downvotes of requester at time of retrieval._
     - Type: Continuous, Ratio
     - Available at posting time: No
+    - Data: Integer numerical
+    - Transform: Binary, discrete categorical
+    - Notes: Very skewed data
 
 - **requester_user_flair**: _Users on RAOP receive badges (Reddit calls them flairs) which is a small picture next to their username. In our data set the user flair is either None (neither given nor received pizza, N=4282), "shroom" (received pizza, but not given, N=1306), or "PIF" (pizza given after having received, N=83)._
     - Type: Nominal, Textual
     - Available at posting time: No
+    - Data: Discrete Nominal
+    - Transform: Binary, discrete categorical
+    - Notes:
 
 - **requester_username**: _Reddit username of requester._
     - Type: Nominal, Textual
     - Available at posting time: Yes
+    - Data: Textual (Nominal)
+    - Transform: NLP
+    - Notes: Extract numbers, valid years, or keywords such as "student"
 
 - **unix_timestamp_of_request**: _Unix timestamp of request (supposedly in timezone of user, but in most cases it is equal to the UTC timestamp -- which is incorrect since most RAOP users are from the USA)._
     - Type: Continuous, Interval
