@@ -217,3 +217,13 @@ The majority of the features in the *Random Acts of Pizza* dataset are a mix bet
     - Data: Values such as "1308959819" that need additional processing to be converted into meaningful data
     - Transform: Discretization into night/day, evening/late evening recommended.
     - Notes: Collinear with unix_timestamp_of_request once transformed
+
+#NLP Feature Extraction with Java (Stanford NLP package)
+
+- **sentiment score**: sentiment score on request
+    - Type: Interval
+- **isPizzaMentioned**: Whether the user mentioned Pizza in his request or not
+    - Type: Boolean
+- **Length**: Length of user request
+    - Type: Interval
+
