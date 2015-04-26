@@ -18,4 +18,4 @@
  - Used the larger feature set to develop and train NLP sub-models
 * Test set contains half of the features from the training set
  - Test set results do not have target; uploading to Kaggle gives final accuracy
-* [Feature details, transformations, and additional findings on our Wiki](https://github.com/triskadecaepyon/random_acts_of_pizza_time/wiki)
+* [Feature details, transformations, and additional findings on our Wiki](https://github.com/triskadecaepyon/random_acts_of_pizza_time/wiki/Feature-Breakdown)
